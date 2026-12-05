@@ -8,7 +8,9 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
+
 # Logic functions
+
 
 def get_health_status(cpu_percent):
     """
@@ -24,7 +26,7 @@ def get_health_status(cpu_percent):
 
 def get_system_info(private=False):
     """
-    Returns a dict with system info. hardware stats are not exposed if private is True.
+    Returns a dict with system info. if private is True no data shared.
     """
     if private:
         return {
@@ -40,7 +42,6 @@ def get_system_info(private=False):
         "memory_percent": memory_percent,
         "status": get_health_status(cpu_percent),
     }
-
 
 
 # Routes
